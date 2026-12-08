@@ -1,22 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, HeartButton, Placeholder, ProgressBar } from '@/components/ui';
+import { Button, HeartButton, ProgressBar } from '@/components/ui';
 import { ROUTES } from '@/lib/constants/routes';
+import { AvatarStage, useAvatarPlayer } from '@/features/avatar';
 import { useProgress } from '@/features/progress';
 import { ChoiceButton, ResultPanel, choiceState, useQuiz } from '@/features/quiz';
 import { PRACTICE_QUESTIONS } from './mock/questions';
-
-/** อ่านออกเสียงคำภาษาอังกฤษ (Web Speech API ของเบราว์เซอร์ — ฟรี) */
-function speak(text) {
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } catch {
-    // เบราว์เซอร์ไม่รองรับ — ไม่เป็นไร เพราะมีข้อความแสดงอยู่แล้ว
-  }
-}
 
 const panelClass = 'rounded-panel border-[1.5px] border-primary bg-bg';
 
@@ -25,6 +14,7 @@ export default function PracticePage() {
   const quiz = useQuiz(PRACTICE_QUESTIONS);
   const { isSaved, toggleSave, recordQuizResult } = useProgress();
   const q = quiz.question;
+  const player = useAvatarPlayer({ clipId: q?.vocabId });
 
   useEffect(() => {
     if (!quiz.done) return;
@@ -53,25 +43,27 @@ export default function PracticePage() {
             <HeartButton saved={isSaved(q.vocabId)} onToggle={() => toggleSave(q.vocabId)} />
           </div>
 
-          <h2 className="m-0 font-display text-[44px] font-bold">{q.th}</h2>
-
-          <div className="w-full max-w-[540px] overflow-hidden rounded-card">
-            <Placeholder tone="pink" sublabel="ภาพประกอบคำศัพท์" className="aspect-[16/10]" role="img" aria-label={`ภาพประกอบคำว่า ${q.th}`} />
-            <button
-              type="button"
-              onClick={() => speak(q.en)}
-              className="flex h-[52px] w-full items-center gap-3 border-none bg-secondary px-4 text-[15px] font-semibold text-ink"
-            >
-              <span aria-hidden="true" className="flex size-[34px] items-center justify-center rounded-full bg-ink text-xs text-bg">
-                ▶
-              </span>
-              ฟังเสียงคำศัพท์
-            </button>
+          {/* ห้ามแสดงคำตอบ (q.th) ในส่วนนี้ ทั้งข้อความและ aria-label */}
+          <div className="w-full max-w-[540px]">
+            <AvatarStage
+              player={player}
+              clipId={q.vocabId}
+              ariaLabel="ท่าภาษามือของข้อนี้"
+              className="aspect-[16/10] rounded-card"
+            />
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="ghost" onClick={player.replay}>
+              ▶ เล่นท่า
+            </Button>
+            <Button variant="ghost" active={player.speed === 0.5} onClick={player.toggleSlow}>
+              {player.speed === 1 ? 'ช้า 0.5x' : 'ปกติ 1x'}
+            </Button>
           </div>
 
-          <span className="rounded-full bg-secondary px-[18px] py-2 text-[15px] font-semibold">
-            คำว่า “{q.th}” ภาษาอังกฤษคือคำใด
-          </span>
+          <h2 className="m-0 rounded-full bg-secondary px-[18px] py-2 text-base font-semibold">
+            ภาษามือที่แสดงคือคำใด
+          </h2>
           <div className="h-px w-full bg-secondary" />
 
           <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
@@ -86,7 +78,7 @@ export default function PracticePage() {
             {quiz.answered && (
               <>
                 <span className="text-base font-semibold">
-                  {quiz.isCorrect ? '✓ ถูกต้อง เก่งมาก!' : `✕ ยังไม่ถูก คำตอบที่ถูกคือ “${q.en}”`}
+                  {quiz.isCorrect ? '✓ ถูกต้อง เก่งมาก!' : `✕ ยังไม่ถูก คำตอบที่ถูกคือ “${q.th}”`}
                 </span>
                 <Button variant="dark" size="lg" onClick={quiz.next}>
                   {quiz.isLast ? 'ดูผลคะแนน' : 'ข้อถัดไป'}

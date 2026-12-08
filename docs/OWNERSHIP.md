@@ -22,7 +22,7 @@
 | `features/home/` | `/` | ______ | UI ตาม design + mock |
 | `features/vocab/` | `/vocab` | ______ | UI ตาม design + mock |
 | `features/lessons/` | `/lessons`, `/lessons/:lessonId` | ______ | UI ตาม design + mock |
-| `features/practice/` | `/practice` | ______ | UI ตาม design + mock |
+| `features/practice/` | `/practice` | Fern | UI ตาม design + mock |
 | `features/ar/` | `/ar` | ______ | placeholder |
 | `features/auth/` | — (เมนูผู้ใช้) | ______ | mock login |
 | `features/settings/` | `/settings`, `/help` | ______ | placeholder |

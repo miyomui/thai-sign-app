@@ -1,8 +1,8 @@
 # features/practice — ฝึกทบทวน
 
-**เจ้าของ:** ______ · **Route:** `/practice` · **Spec:** [docs/design/practice.md](../../../../docs/design/practice.md)
+**เจ้าของ:** Fern · **Route:** `/practice` · **Spec:** [docs/design/practice.md](../../../../docs/design/practice.md)
 
-แสดงคำไทย + ภาพ + ปุ่มฟังเสียง แล้วเลือกคำภาษาอังกฤษที่ถูกจาก 3 ตัวเลือก → สรุปคะแนน
+แสดงท่าภาษามือ (อวตาร) แล้วเลือกคำไทยที่ถูกจาก 3 ตัวเลือก → สรุปคะแนน
 
 ## โครงไฟล์
 
@@ -15,9 +15,9 @@
 
 ## เชื่อมกับ
 
-quiz, progress (♥ และบันทึกผลด้วย `recordQuizResult`), sign-ai (อนาคต: โหมดทำท่าให้กล้องตรวจ)
+avatar (แสดงท่า), quiz, progress (♥ และบันทึกผลด้วย `recordQuizResult`), sign-ai (อนาคต: โหมดทำท่าให้กล้องตรวจ)
 
 ## หมายเหตุ
 
-- เสียงใช้ Web Speech API ของเบราว์เซอร์ (ฟรี) — ควรเปลี่ยนเป็นไฟล์เสียงจริงภายหลัง
-- ภาพประกอบยังเป็น placeholder ห้ามใช้ตัวการ์ตูนที่มีลิขสิทธิ์
+- ท่าภาษามือยังเป็น placeholder จนกว่าจะมี Unity build (`VITE_AVATAR_URL`)
+- ห้ามแสดงคำตอบในหน้าโจทย์ก่อนผู้ใช้ตอบ
