@@ -4,7 +4,7 @@ import { isSupabaseReady, supabase } from '@/lib/supabaseClient';
 const AuthContext = createContext(null);
 
 // ผู้ใช้จำลอง ใช้เมื่อยังไม่ได้ตั้งค่า Supabase
-const MOCK_USER = { id: 'mock-user', name: 'กานต์' };
+const MOCK_USER = { id: 'mock-user', name: 'สิริกานต์' };
 
 function toUser(sbUser) {
   if (!sbUser) return null;

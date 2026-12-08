@@ -49,7 +49,7 @@ export function UserMenu() {
               <Link role="menuitem" to={ROUTES.settings} className={itemClass} onClick={close}>
                 โปรไฟล์
               </Link>
-              <Link role="menuitem" to={`${ROUTES.home}#saved`} className={itemClass} onClick={close}>
+              <Link role="menuitem" to={`${ROUTES.vocab}?cat=saved`} className={itemClass} onClick={close}>
                 คำศัพท์ที่บันทึก
               </Link>
               <Link role="menuitem" to={ROUTES.lessons} className={itemClass} onClick={close}>

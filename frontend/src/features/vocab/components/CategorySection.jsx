@@ -1,8 +1,9 @@
+import { HeartButton } from '@/components/ui';
 import { cn } from '@/lib/utils/cn';
 import { VocabCard } from './VocabCard';
 
 /** section หนึ่งหมวด: หัวข้อ chip + grid การ์ด (หรือป้าย "เร็ว ๆ นี้" ถ้ายังไม่มีคำ) */
-export function CategorySection({ category, words, comingSoon, isLearned, onOpenWord }) {
+export function CategorySection({ category, words, comingSoon, isLearned, onOpenWord, onUnsave }) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -19,7 +20,12 @@ export function CategorySection({ category, words, comingSoon, isLearned, onOpen
       {words.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-5">
           {words.map((w) => (
-            <VocabCard key={w.id} word={w} learned={isLearned(w.id)} onOpen={() => onOpenWord(w.id)} />
+            <div key={w.id} className="flex flex-col gap-2">
+              <VocabCard word={w} learned={isLearned(w.id)} onOpen={() => onOpenWord(w.id)} />
+              {onUnsave && (
+                <HeartButton saved onToggle={() => onUnsave(w.id)} label={`เลิกบันทึกคำว่า ${w.th}`} className="self-end" />
+              )}
+            </div>
           ))}
         </div>
       )}
